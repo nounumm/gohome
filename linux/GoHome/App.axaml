@@ -1,0 +1,40 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GoHome.App"
+             RequestedThemeVariant="Default">
+    <Application.Styles>
+        <FluentTheme/>
+
+        <!--
+          macOS 버전은 버튼에 색을 채우지 않고 .bordered 스타일(연한 배경 + 얇은 테두리)을 쓴다.
+          Background/BorderBrush/Foreground 는 테마에 따라 코드비하인드(ApplyTheme)에서 채운다.
+        -->
+        <Style Selector="Button.flat">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Content="{TemplateBinding Content}"
+                                          Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.flat:pointerover /template/ Border#Bd">
+            <Setter Property="Opacity" Value="0.75"/>
+        </Style>
+        <Style Selector="Button.flat:disabled /template/ Border#Bd">
+            <Setter Property="Opacity" Value="0.35"/>
+        </Style>
+    </Application.Styles>
+</Application>

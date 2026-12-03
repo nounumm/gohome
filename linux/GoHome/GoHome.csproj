@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>GoHome</AssemblyName>
+    <RootNamespace>GoHome</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <!-- 윈도우판에서 그대로 가져오는 파일들이 using 을 직접 쓰므로 맞춘다. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+
+    <!--
+      단일 파일 배포 시 Skia/HarfBuzz 네이티브 라이브러리(.so)도 실행 파일 안에 넣는다.
+      빼면 파일 하나만 받은 PC에서 DllNotFoundException 으로 바로 꺼진다.
+    -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+  </ItemGroup>
+
+  <!--
+    출근 판정·퇴근 계산·저장은 윈도우판 파일을 복사하지 않고 그대로 연결한다.
+    규칙을 고칠 때 한 곳만 고치면 두 판에 같이 반영된다.
+  -->
+  <ItemGroup>
+    <Compile Include="..\..\windows\GoHome\Models\WorkRecord.cs" Link="Models\WorkRecord.cs" />
+    <Compile Include="..\..\windows\GoHome\Services\WorkService.cs" Link="Services\WorkService.cs" />
+    <Compile Include="..\..\windows\GoHome\Services\StorageService.cs" Link="Services\StorageService.cs" />
+    <Compile Include="..\..\windows\GoHome\Services\KoreaTime.cs" Link="Services\KoreaTime.cs" />
+  </ItemGroup>
+
+  <!-- Pretendard 도 윈도우판 폰트 파일을 그대로 내장한다 (avares://GoHome/Fonts#Pretendard). -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\..\windows\GoHome\Fonts\*.otf" Link="Fonts\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
