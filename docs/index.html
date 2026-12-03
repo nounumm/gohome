@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>집에가자 — 퇴근 시간 알려주는 앱</title>
-<meta name="description" content="잠금만 풀면 출근이 찍히고, 퇴근 예정 시각을 알려주는 macOS·Windows 앱.">
+<meta name="description" content="잠금만 풀면 출근이 찍히고, 퇴근 예정 시각을 알려주는 macOS·Windows·Linux 앱.">
 <link rel="icon" href="icon.png">
 <style>
   :root {
@@ -130,9 +130,10 @@
     <div class="btns">
       <a class="btn" href="https://github.com/nounumm/gohome/releases/latest/download/gohome.zip">macOS용 내려받기</a>
       <a class="btn btn-alt" href="https://github.com/nounumm/gohome/releases/latest/download/GoHome.exe">Windows용 내려받기</a>
+      <a class="btn btn-alt" href="https://github.com/nounumm/gohome/releases/latest/download/GoHome-linux-x64">Linux용 내려받기</a>
     </div>
     <p class="meta">
-      <span id="rel">v1.1 · macOS 470KB · Windows 68MB</span> ·
+      <span id="rel">v1.6 · macOS 469KB · Windows 71MB · Linux 45MB</span> ·
       <a href="https://github.com/nounumm/gohome/releases">모든 버전</a> ·
       <a href="#signing">Code signing policy</a>
     </p>
@@ -214,9 +215,31 @@
   </section>
 
   <section>
+    <h2>설치 — Linux</h2>
+    <ol>
+      <li>위 <strong>Linux용 내려받기</strong> 를 누릅니다. ARM PC 라면 <a href="https://github.com/nounumm/gohome/releases/latest/download/GoHome-linux-arm64">ARM용</a> 을 받습니다.</li>
+      <li>받은 파일을 계속 둘 폴더로 옮깁니다. 나중에 옮기면 자동 실행이 풀립니다.</li>
+      <li>터미널에서 그 폴더로 가서 <code>chmod +x GoHome-linux-x64</code> 로 실행 권한을 준 뒤 <code>./GoHome-linux-x64</code> 로 실행합니다. 설치 과정은 없습니다.</li>
+      <li>상단 바 오른쪽에 집 모양 아이콘이 생기면 끝입니다. 아이콘을 누르면 메뉴가 열리고, <strong>열기</strong> 를 누르거나 아이콘을 두 번 누르면 정보 창이 뜹니다.</li>
+      <li>메뉴에서 <strong>로그인 시 자동 실행</strong> 을 켭니다.</li>
+    </ol>
+
+    <div class="trouble">
+      <h3>이렇게 안 되면</h3>
+      <dl>
+        <dt>실행했는데 아이콘이 안 보인다면</dt>
+        <dd>상단 바에 앱 아이콘을 띄우는 기능(AppIndicator)이 없는 경우입니다. 우분투는 기본으로 켜져 있고, 다른 배포판은 AppIndicator 확장을 따로 설치해야 할 수 있습니다.</dd>
+
+        <dt>자동 실행을 켰는데 재부팅 후 안 뜬다면</dt>
+        <dd>파일을 다른 폴더로 옮긴 경우입니다. 메뉴에서 자동 실행을 껐다가 다시 켜면 지금 위치로 다시 잡힙니다.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
     <h2>알아둘 것</h2>
     <table>
-      <tr><td>필요 버전</td><td>macOS 14 이상 / Windows 10 이상 (64비트)</td></tr>
+      <tr><td>필요 버전</td><td>macOS 14 이상 / Windows 10 이상 (64비트) / 우분투 (GNOME, 26.04 에서 확인)</td></tr>
       <tr><td>기록</td><td>이 컴퓨터 안에만 저장됩니다. 어디로도 전송되지 않습니다.</td></tr>
       <tr><td>상주</td><td>잠금 해제를 감지해야 하므로 설정에서 자동 실행을 켜두는 편이 낫습니다.</td></tr>
       <tr><td>기준 시각</td><td>한국 시간(KST) 고정</td></tr>
@@ -238,7 +261,7 @@
 
   <section>
     <h2>직접 빌드하기</h2>
-    <p>맥은 <code>build_and_package.sh</code>, 윈도우는 <code>windows/build.bat</code> 하나면 됩니다. 윈도우 쪽 구조와 맥 버전과의 차이는 <a href="https://github.com/nounumm/gohome/tree/main/windows">windows/README.md</a>에 정리해 뒀습니다.</p>
+    <p>맥은 <code>build_and_package.sh</code>, 윈도우는 <code>windows/build.bat</code>, 리눅스는 <code>linux/build.sh</code> 하나면 됩니다. 윈도우 쪽 구조와 맥 버전과의 차이는 <a href="https://github.com/nounumm/gohome/tree/main/windows">windows/README.md</a>, 리눅스 쪽은 <a href="https://github.com/nounumm/gohome/tree/main/linux">linux/README.md</a>에 정리해 뒀습니다.</p>
   </section>
 
   <footer>
@@ -269,6 +292,7 @@
       if (d.tag_name) parts.push(d.tag_name);
       if (sizes['gohome.zip']) parts.push('macOS ' + size(sizes['gohome.zip']));
       if (sizes['GoHome.exe']) parts.push('Windows ' + size(sizes['GoHome.exe']));
+      if (sizes['GoHome-linux-x64']) parts.push('Linux ' + size(sizes['GoHome-linux-x64']));
 
       if (parts.length) el.textContent = parts.join(' · ');
     })
